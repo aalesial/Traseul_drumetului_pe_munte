@@ -1,4 +1,4 @@
-# Planificator montan cu evoluție diferențială
+# Traseul_drumetului_pe_munte
 
 Proiect la disciplina Inteligență artificială, tema 5: Algoritmul de evoluție diferențială.
 
@@ -6,29 +6,12 @@ Echipa: Lefter Alesia, Chira Ioana
 
 ## Rezumatul temei
 
-Aplicația folosește algoritmul de evoluție diferențială, în varianta standard (DE/rand/1/bin), pentru a rezolva două probleme distincte de optimizare cu reprezentare reală. Ambele probleme se desfășoară pe același teren montan, descris de o hartă de altitudini.
+Aplicația folosește algoritmul de evoluție diferențială, pentru a rezolva două probleme distincte de optimizare cu reprezentare reală. Ambele probleme se desfășoară pe același teren montan, descris de o hartă de altitudini.
 
-1. Traseul optim al unui drumeț. Se caută coordonatele (x, y) a N puncte intermediare între o cabană și un vârf. Costul combină două criterii printr-o pondere w: cost = w * distanță + (1 - w) * dificultate. Distanța și dificultatea (pantele) se calculează parcurgând traseul pe harta de altitudini și sunt normalizate față de linia dreaptă înainte de ponderare. Deoarece algoritmul din curs maximizează funcția de adaptare, aceasta este -cost. Variind ponderea w, analizăm cum se schimbă traseul: de la unul scurt, dar abrupt, la unul mai lung, dar ușor de parcurs.
-2. Amplasarea antenelor (posturi Salvamont). Se caută coordonatele (x, y) a K antene. Fitness-ul este procentul din suprafața hărții vizibil din cel puțin o antenă, calculat prin verificarea liniei de vedere peste relief. Obiectivul este maximizarea acoperirii. Rezultatul DE este comparat cu o amplasare aleatorie și cu o amplasare uniformă (grilă), folosind același număr de antene.
+1. Traseul optim al unui drumeț. Se caută coordonatele (x, y) a N puncte intermediare între o cabană și un vârf. Fitness-ul combină două criterii printr-o pondere w: fitness = w * distanță + (1 - w) * dificultate. Distanța și dificultatea se calculează parcurgând traseul pe harta de altitudini. Variind ponderea w, analizăm cum se schimbă traseul: de la unul scurt, dar abrupt, la unul mai lung, dar ușor de parcurs.
+2. Amplasarea antenelor (posturi Salvamont). Se caută coordonatele (x, y) a K antene. Fitness-ul este procentul din suprafața hărții vizibil din cel puțin o antenă, calculat prin verificarea liniei de vedere peste relief. Obiectivul este maximizarea acoperirii. Rezultatul DE este comparat cu o amplasare aleatorie și cu o amplasare uniformă, folosind același număr de antene.
 
 În ambele cazuri, funcția de fitness nu are o expresie analitică simplă: se calculează prin parcurgerea hărții. Cele două probleme folosesc același nucleu DE. Pentru fiecare problemă se fac mai multe rulări și se analizează influența parametrilor F, CR și NP asupra calității soluției și asupra vitezei de convergență.
-
-## Rulare
-
-```
-pip install -r requirements.txt
-python main.py
-```
-
-## Structura
-
-- evolutie_diferentiala.py - nucleul DE (comun)
-- harta.py - generarea și citirea hărții de altitudini
-- problema_traseu.py - problema 1
-- problema_antene.py - problema 2
-- experimente.py - rulări multiple, influența parametrilor, comparații
-- main.py - pornirea aplicației și interfața
-- test_de.py - test rapid al nucleului DE
 
 ## Împărțirea sarcinilor
 
@@ -78,9 +61,3 @@ Documentație
 - Descrierea problemei 2 și modul de rezolvare.
 - Aspectele teoretice despre DE: încrucișare, selecție, parametri.
 - Codul relevant, rezultatele și comentariile pentru problema 2 și pentru experimentele cu CR și NP.
-
-### Sarcini comune
-- Integrarea celor două probleme în aplicație și testarea finală.
-- Tabelele și graficele finale ale experimentelor.
-- Concluziile și bibliografia.
-- Pregătirea prezentării.
